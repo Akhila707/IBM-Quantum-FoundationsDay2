@@ -1,229 +1,212 @@
-# ⚛️ IBM Quantum Foundations — Day 2
+# IBM Quantum Foundations
 
 <div align="center">
 
-![Quantum](https://img.shields.io/badge/IBM%20Quantum-Trial-052FAD?style=for-the-badge&logo=ibm&logoColor=white)
-![Qiskit](https://img.shields.io/badge/Qiskit-1.0+-6929C4?style=for-the-badge&logo=qiskit&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.10-FFD43B?style=for-the-badge&logo=python&logoColor=blue)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
-![Status](https://img.shields.io/badge/Day%202-✅%20Complete-00C853?style=for-the-badge)
+![IBM Quantum](https://img.shields.io/badge/IBM%20Quantum-052FAD?style=flat-square&logo=ibm&logoColor=white)
+![Qiskit](https://img.shields.io/badge/Qiskit-6929C4?style=flat-square&logoColor=white)
+![Python 3.10](https://img.shields.io/badge/Python%203.10-1a1a2e?style=flat-square&logo=python&logoColor=4fc3f7)
+![Jupyter](https://img.shields.io/badge/Jupyter-1a1a2e?style=flat-square&logo=jupyter&logoColor=4fc3f7)
+![Day 2](https://img.shields.io/badge/Day%2002-Complete-4fc3f7?style=flat-square)
+![Day 3](https://img.shields.io/badge/Day%2003-Loading...-555555?style=flat-square)
 
+</div>
+
+<br/>
+
+```
+  ╔═══════════════════════════════════════════════════════╗
+  ║   |ψ⟩ = α|0⟩ + β|1⟩     where |α|² + |β|² = 1      ║
+  ║   |Φ+⟩ = (1/√2)(|00⟩ + |11⟩)     Bell State         ║
+  ╚═══════════════════════════════════════════════════════╝
+```
+
+<div align="center">
+<i>Part of the IBM Quantum 20-Day Learning Sprint · VIT Chennai</i>
 </div>
 
 ---
 
-<div align="center">
+## Overview
 
-### 🚀 IBM Quantum 20-Day Career Sprint
-**MS Data Science | VIT Chennai | April 2025**
+Three Jupyter notebooks covering the foundational concepts of quantum computing — superposition, entanglement, and multi-gate circuit construction — implemented and simulated using IBM's Qiskit framework.
 
-*"Running real quantum circuits on IBM hardware — Day by Day"*
-
-</div>
-
----
-
-## 🌟 What's Inside
-
-> **3 Jupyter notebooks** exploring the fundamental building blocks of quantum computing — built, tested, and simulated using IBM's Qiskit framework.
-
-| # | Notebook | Concept | Key Gate | Result |
-|---|----------|---------|----------|--------|
-| 01 | `01_superposition.ipynb` | Quantum Superposition | Hadamard (H) | ~50/50 split ✅ |
-| 02 | `02_entanglement.ipynb` | Quantum Entanglement | CNOT (CX) | Only \|00⟩ & \|11⟩ ✅ |
-| 03 | `03_quantum_circuits.ipynb` | Multi-Gate Circuits | X + H + CX + CCX | Controlled states ✅ |
+| Notebook | Concept | Gate(s) | Simulator |
+|----------|---------|---------|-----------|
+| `01_superposition.ipynb` | Quantum Superposition | H | AerSimulator |
+| `02_entanglement.ipynb` | Quantum Entanglement | H + CNOT | AerSimulator |
+| `03_quantum_circuits.ipynb` | Multi-Gate Circuits | X + H + CX + CCX | AerSimulator |
 
 ---
 
-## 🔬 Notebook Highlights
+## Notebooks
 
-### 📓 Notebook 1 — Superposition
-```
-|ψ⟩ = α|0⟩ + β|1⟩   where |α|² + |β|² = 1
-```
-- Applied **Hadamard gate** to put qubit in superposition
-- Ran **1000 shots** on AerSimulator
-- Result: `|0⟩: 499` and `|1⟩: 501` — perfect 50/50! 🎯
+### 01 · Superposition
 
 ```
-     ┌───┐┌─┐
-  q: ┤ H ├┤M├
-     └───┘└─┘
+|ψ⟩ = α|0⟩ + β|1⟩
+```
+
+Applies the **Hadamard gate** to a single qubit, demonstrating equal probability collapse across 1000 measurement shots.
+
+```
+q: ─[ H ]─[ M ]─
+c: 1/═══════════
+```
+
+```
+Results (1000 shots):
+  |0⟩  ██████████████████████  499  (49.9%)
+  |1⟩  ███████████████████████ 501  (50.1%)
 ```
 
 ---
 
-### 📓 Notebook 2 — Entanglement
+### 02 · Entanglement
+
 ```
 |Φ+⟩ = (1/√2)(|00⟩ + |11⟩)
 ```
-- Created **Bell State** using H + CNOT gates
-- Einstein's *"spooky action at a distance"* — proven! 👻
-- Result: Only `|00⟩` and `|11⟩` — NEVER `|01⟩` or `|10⟩`!
+
+Constructs a **Bell State** using H + CNOT. Once entangled, measuring qubit 0 instantly determines qubit 1 — regardless of distance.
 
 ```
-     ┌───┐          
-q_0: ┤ H ├──■──┤M├
-     └───┘┌─┴─┐└─┘
-q_1: ─────┤ X ├┤M├
-          └───┘└─┘
+q_0: ─[ H ]──■──[ M ]─
+             │
+q_1: ────────X──[ M ]─
+```
+
+```
+Results (1000 shots):
+  |00⟩  ██████████████████████  505  (50.5%)
+  |11⟩  █████████████████████   495  (49.5%)
+  |01⟩                            0  ← never occurs
+  |10⟩                            0  ← never occurs
+```
+
+> The absence of `|01⟩` and `|10⟩` is the direct experimental signature of entanglement.
+
+---
+
+### 03 · Multi-Gate Circuit
+
+```
+3 qubits → X → H → CNOT → Toffoli → Measure
+```
+
+Chains four gate types across three qubits. The Toffoli (CCX) gate acts as a quantum AND — only flips the target qubit when both controls are `|1⟩`.
+
+```
+q_0: ─[ X ]────────■───[ M ]─
+q_1: ───────[ H ]──■───[ M ]─
+q_2: ──────────────X───[ M ]─
+```
+
+```
+Results (1000 shots):
+  |011⟩  █████████████████████   495  (49.5%)
+  |001⟩  ██████████████████████  505  (50.5%)
+  — only 2 of 8 possible states observed
 ```
 
 ---
 
-### 📓 Notebook 3 — Multi-Gate Quantum Circuit
-```
-3 Qubits → X + H + CNOT + Toffoli → Measure
-```
-- Built a **4-gate circuit** with 3 qubits
-- Applied: **X → H → CNOT → Toffoli (CCX)**
-- Result: Only 2 unique states from 8 possible — gates control outcomes!
-
-```
-     ┌───┐               
-q_0: ┤ X ├──────■────┤M├
-     └───┘┌───┐ │         
-q_1: ─────┤ H ├──■──┤M├
-          └───┘┌─┴─┐└─┘
-q_2: ──────────┤ X ├┤M├
-               └───┘└─┘
-```
-
----
-
-## 📊 Results Summary
-
-```
-Notebook 1 — Superposition (1000 shots):
-  |0⟩ ████████████████████  499 (49.9%)
-  |1⟩ █████████████████████ 501 (50.1%)
-
-Notebook 2 — Entanglement (1000 shots):
-  |00⟩ ████████████████████  505 (50.5%)
-  |11⟩ ████████████████████  495 (49.5%)
-  |01⟩                         0 (0.0%) ← Never!
-  |10⟩                         0 (0.0%) ← Never!
-
-Notebook 3 — Multi-Gate Circuit (1000 shots):
-  |011⟩ ████████████████████  495 (49.5%)
-  |001⟩ █████████████████████ 505 (50.5%)
-```
-
----
-
-## 🛠️ Tech Stack
+## Tech Stack
 
 ```python
-qiskit          >= 1.0.0    # Quantum circuits & gates
-qiskit-aer      >= 0.17.2   # Local quantum simulator
-matplotlib      >= 3.7.0    # Visualization & plots
-python-dotenv   >= 1.0.0    # Secure API key management
-jupyter         >= 7.0.0    # Interactive notebooks
+qiskit          >= 1.0.0    # quantum circuit construction
+qiskit-aer      >= 0.17.2   # local statevector simulation
+matplotlib      >= 3.7.0    # measurement visualisation
+python-dotenv   >= 1.0.0    # credential isolation
+jupyter         >= 7.0.0    # notebook environment
 ```
 
 ---
 
-## 🚀 Getting Started
+## Setup
 
-### 1. Clone the repo
 ```bash
+# clone
 git clone https://github.com/Akhila707/IBM-Quantum-FoundationsDay2.git
 cd IBM-Quantum-FoundationsDay2
-```
 
-### 2. Install dependencies
-```bash
+# install
 pip install -r requirements.txt
-```
 
-### 3. Set up API key (optional — for real IBM hardware)
-```bash
-# Create .env file
+# configure IBM token (optional — only needed for real hardware)
 echo IBM_QUANTUM_TOKEN=your_token_here > .env
-```
-> ⚠️ Never commit your `.env` file — it's protected by `.gitignore`!
 
-### 4. Run notebooks
-```bash
+# launch
 jupyter notebook
 ```
-Open any notebook from the `notebooks/` folder and run all cells! ▶️
+
+> The `.env` file is listed in `.gitignore` and will never be committed.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 IBM-Quantum-FoundationsDay2/
 │
-├── 📓 notebooks/
-│   ├── 01_superposition.ipynb      ← Superposition & H gate
-│   ├── 02_entanglement.ipynb       ← Bell State & CNOT
-│   └── 03_quantum_circuits.ipynb   ← Multi-gate circuits
+├── notebooks/
+│   ├── 01_superposition.ipynb
+│   ├── 02_entanglement.ipynb
+│   └── 03_quantum_circuits.ipynb
 │
-├── 📊 results/
+├── results/
 │   ├── superposition_results.png
 │   ├── entanglement_results.png
 │   └── quantum_circuits_results.png
 │
-├── 🔒 .env                         ← API key (NOT pushed)
-├── 🛡️ .gitignore                   ← Protects secrets
-├── 📋 requirements.txt             ← Dependencies
-└── 📖 README.md                    ← You are here!
+├── .env                ← credentials  (not committed)
+├── .gitignore
+├── requirements.txt
+└── README.md
 ```
 
 ---
 
-## 🧠 Key Concepts Learned
+## Concepts Reference
 
-| Concept | Description | Gate Used |
-|---------|-------------|-----------|
-| **Superposition** | Qubit exists as 0 AND 1 simultaneously | H (Hadamard) |
-| **Entanglement** | 2 qubits perfectly correlated forever | CX (CNOT) |
-| **Measurement** | Collapses superposition to 0 or 1 | M |
-| **Toffoli Gate** | Quantum AND gate — 3 qubit operation | CCX |
-| **Bell State** | Most important entangled quantum state | H + CX |
+| Concept | Description | Gate |
+|---------|-------------|------|
+| Superposition | Qubit holds probability amplitudes for both states until measured | H |
+| Entanglement | Composite system whose state cannot be described independently | CX |
+| Phase kickback | Control qubit acquires phase from target during gate operation | — |
+| Toffoli gate | Reversible classical AND; universal for quantum computation | CCX |
+| Bell state | Maximally entangled two-qubit state; basis for quantum protocols | H + CX |
 
 ---
 
-## 🗺️ 20-Day Sprint Progress
+## Sprint Progress
 
 ```
-Day 01 ✅ → Quantum basics, first circuit on IBM Cloud
-Day 02 ✅ → Superposition, Entanglement, Multi-gate circuits  ← YOU ARE HERE
-Day 03 ⏳ → Quantum gates deep-dive: X, H, CNOT, Toffoli
-...
-Day 20 🎯 → 50+ job applications, LinkedIn article, DONE!
+Day 01  ──  ✅  Qiskit setup · Hello Quantum · first IBM cloud circuit
+Day 02  ──  ✅  Superposition · Entanglement · Multi-gate circuits
+Day 03  ──  ⬡   Quantum gates deep-dive: X, H, CNOT, Toffoli · Grover's intuition
+Day 04  ──  ·   Variational Algorithm Design · VQE basics · parametric circuits
+Day 05  ──  ·   QAOA intro · optimisation landscape · Qiskit Patterns
+Day 06  ──  ·   Quantum Error Mitigation · noise models · ZNE
+Day 07  ──  ·   Review · run all experiments on real IBM hardware
+·
+·
+Day 20  ──  ·   Final push · 50+ applications · LinkedIn article
 ```
 
 ---
 
-## 🔐 Security
+## Security
 
-This repo is built with security in mind:
-- ✅ API keys stored in `.env` — never committed
-- ✅ `.gitignore` protects all sensitive files
-- ✅ Token preview only (first 8 chars) in notebook output
-- ✅ AerSimulator used locally — no key needed for learning
-
----
-
-## 👩‍💻 Author
-
-**Akhila PV**
-MS Data Science | VIT Chennai
-
-[![GitHub](https://img.shields.io/badge/GitHub-Akhila707-181717?style=flat-square&logo=github)](https://github.com/Akhila707)
-[![IBM Quantum](https://img.shields.io/badge/IBM%20Quantum-Active%20Trial-052FAD?style=flat-square&logo=ibm)](https://quantum.ibm.com)
+- Credentials stored in `.env`, excluded from version control via `.gitignore`
+- Token preview limited to first 8 characters in notebook output
+- All notebooks in this repo run fully on local AerSimulator — no token required
 
 ---
 
 <div align="center">
 
-**⭐ Star this repo if you found it helpful!**
-
-*Built with ❤️ during IBM Quantum 20-Day Career Sprint*
-
-*"Most MS graduates cannot say they ran code on REAL quantum hardware. Use it. Every. Single. Day." 🚀*
+[![GitHub](https://img.shields.io/badge/Akhila707-181717?style=flat-square&logo=github)](https://github.com/Akhila707)
+&nbsp;·&nbsp;
+[![IBM Quantum](https://img.shields.io/badge/IBM%20Quantum-052FAD?style=flat-square&logo=ibm&logoColor=white)](https://quantum.ibm.com)
 
 </div>
