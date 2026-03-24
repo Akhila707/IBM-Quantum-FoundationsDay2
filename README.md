@@ -15,8 +15,8 @@
 
 ```
   ╔═══════════════════════════════════════════════════════╗
-  ║   |ψ⟩ = α|0⟩ + β|1⟩     where |α|² + |β|² = 1      ║
-  ║   |Φ+⟩ = (1/√2)(|00⟩ + |11⟩)     Bell State         ║
+  ║   |ψ⟩ = α|0⟩ + β|1⟩     where |α|² + |β|² = 1          ║
+  ║   |Φ+⟩ = (1/√2)(|00⟩ + |11⟩)     Bell State            ║ 
   ╚═══════════════════════════════════════════════════════╝
 ```
 
@@ -186,11 +186,6 @@ Day 02  ──  ✅  Superposition · Entanglement · Multi-gate circuits
 Day 03  ──  ⬡   Quantum gates deep-dive: X, H, CNOT, Toffoli · Grover's intuition
 Day 04  ──  ·   Variational Algorithm Design · VQE basics · parametric circuits
 Day 05  ──  ·   QAOA intro · optimisation landscape · Qiskit Patterns
-Day 06  ──  ·   Quantum Error Mitigation · noise models · ZNE
-Day 07  ──  ·   Review · run all experiments on real IBM hardware
-·
-·
-Day 20  ──  ·   Final push · 50+ applications · LinkedIn article
 ```
 
 ---
